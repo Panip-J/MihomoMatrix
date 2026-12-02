@@ -24,7 +24,8 @@ function main(config, profileName) {
     'localhost.ptlogin2.qq.com', 'localhost.sec.qq.com', 'localhost.work.weixin.qq.com',
     'ddns.oray.com', 'v4.66666.host', 'myip.ipip.net', 'v4.666666.host', '4.ipw.cn', 'ip.3322.net',
     'v6.66666.host', 'myip6.ipip.net', '6.ipw.cn', 'v6.666666.host',
-    '+.tailscale.com', '+.tailscale.io', '+.ts.net'
+    '+.tailscale.com', '+.tailscale.io', '+.ts.net',
+    '+.panip.site'
   ];
   const origFakeIpFilter = (config.dns && config.dns['fake-ip-filter']) || [];
   const finalFakeIpFilter = Array.from(new Set([...baseFakeIpFilter, ...serverDomains, ...origFakeIpFilter]));
@@ -186,6 +187,7 @@ function main(config, profileName) {
     ['DOMAIN-SUFFIX', 'local', 'DIRECT'],
     ['DOMAIN-SUFFIX', 'lan', 'DIRECT'],
     ['RULE-SET', 'Lan', 'DIRECT'],
+    ['DOMAIN-SUFFIX', 'panip.site', 'DIRECT'],
     ['DOMAIN-SUFFIX', 'moegirl.org.cn', 'WIKI'],
     ['RULE-SET', 'ChinaMax', 'DIRECT'],
     ['GEOIP', 'CN', 'DIRECT'],
