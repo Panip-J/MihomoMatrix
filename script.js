@@ -23,7 +23,8 @@ function main(config, profileName) {
     'stun.*.*', 'stun.*.*.*', '+.trafficmanager.net',
     'localhost.ptlogin2.qq.com', 'localhost.sec.qq.com', 'localhost.work.weixin.qq.com',
     'ddns.oray.com', 'v4.66666.host', 'myip.ipip.net', 'v4.666666.host', '4.ipw.cn', 'ip.3322.net',
-    'v6.66666.host', 'myip6.ipip.net', '6.ipw.cn', 'v6.666666.host'
+    'v6.66666.host', 'myip6.ipip.net', '6.ipw.cn', 'v6.666666.host',
+    '+.tailscale.com', '+.tailscale.io', '+.ts.net'
   ];
   const origFakeIpFilter = (config.dns && config.dns['fake-ip-filter']) || [];
   const finalFakeIpFilter = Array.from(new Set([...baseFakeIpFilter, ...serverDomains, ...origFakeIpFilter]));
@@ -63,7 +64,7 @@ function main(config, profileName) {
     ipv6: true,
     'enhanced-mode': 'fake-ip',
     'fake-ip-range': '198.18.0.1/16',
-    'fake-ip-range6': 'fdfe:dcba:9876::1/64',
+    'fake-ip-range6': 'fc00::/18',
     'use-hosts': true,
     'respect-rules': true,
     'cache-algorithm': 'arc',
@@ -179,8 +180,9 @@ function main(config, profileName) {
     coreGroups[def.name] = { name: def.name, type: 'select', proxies: def.proxies, icon: emojiIcon(def.code) };
   });
 
-  // 每条路由 = [类型, 匹配值, 目标组]，按数组顺序即规则优先级，改一条只动一行
   const routeTable = [
+    ['DST-PORT', '41641', 'DIRECT'],
+    ['DST-PORT', '3478', 'DIRECT'],
     ['DOMAIN-SUFFIX', 'local', 'DIRECT'],
     ['DOMAIN-SUFFIX', 'lan', 'DIRECT'],
     ['RULE-SET', 'Lan', 'DIRECT'],
